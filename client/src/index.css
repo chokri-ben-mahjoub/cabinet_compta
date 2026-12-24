@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Papier de registre : fond vert pâle, encre bleue, filet de marge rouge. */
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Zilla Slab", ui-serif, Georgia, serif;
+  --color-canvas: #edf2ec;
+  --color-surface: #fafcf8;
+  --color-ink: #1b2a38;
+  --color-muted: #55646c;
+  --color-line: #cbd8cd;
+  --color-soft: #e2eae1;
+  --color-brand: #1d4e7c;
+  --color-on-brand: #ffffff;
+  --color-late: #b3312a;
+  --color-late-soft: #fbeae6;
+  --color-margin: #d98a83;
+  --color-done: #25694a;
+}
+
+:root { color-scheme: light; }
+.dark {
+  color-scheme: dark;
+  --color-canvas: #10191c;
+  --color-surface: #172326;
+  --color-ink: #e4ece8;
+  --color-muted: #9cafab;
+  --color-line: #2d3e40;
+  --color-soft: #213033;
+  --color-brand: #8fbfe8;
+  --color-on-brand: #0e1c28;
+  --color-late: #f59a90;
+  --color-late-soft: #35211f;
+  --color-margin: #8a4a45;
+  --color-done: #83cfa8;
+}
+
+body { @apply bg-canvas text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--font-display); }
+
+@utility btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+
+@layer components {
+  .sheet { @apply rounded border border-line bg-surface; }
+  .btn-primary { @apply btn bg-brand text-on-brand hover:opacity-90; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:bg-soft; }
+  .btn-danger { @apply btn bg-late text-surface hover:opacity-90; }
+  .btn-icon { @apply btn w-11 px-0 text-muted hover:bg-soft hover:text-ink; }
+  .input { @apply min-h-11 w-full rounded border border-line bg-surface px-3 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand/25 sm:text-sm; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  /* Double trait sous un total, comme dans un livre de comptes. */
+  .total { text-decoration: underline double from-font; text-underline-offset: .22em; text-decoration-color: var(--color-muted); }
+}
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
